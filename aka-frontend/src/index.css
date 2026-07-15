@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  /* Refined Professional Polish Palette */
+  --color-brand-navy-950: #0F172A;
+  --color-brand-navy-900: #1E293B;
+  --color-brand-navy-800: #334155;
+  --color-brand-navy-700: #475569;
+  --color-brand-gold-100: #F8F5F0;
+  --color-brand-gold-400: #D4B67E;
+  --color-brand-gold-500: #C5A059;
+  --color-brand-gold-600: #B28B45;
+  --color-brand-gold-700: #906D2E;
+}
+
+/* Base resets & custom micro-details */
+html, body {
+  background-color: #fafafa;
+  color: #171717;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Fade-in transitions & animations */
+.fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar for premium desktop layout */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a3a3a3;
+}

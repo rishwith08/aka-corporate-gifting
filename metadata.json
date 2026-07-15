@@ -1,0 +1,6 @@
+{
+  "name": "AKA Corporate Gifting",
+  "description": "Premium B2B corporate gifting and custom merchandise solutions for corporate clients, employees, and events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
