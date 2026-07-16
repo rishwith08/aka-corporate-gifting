@@ -9,4 +9,6 @@ public interface QuoteRequestService {
     QuoteRequestDTO submitQuoteRequest(QuoteRequestCreateDTO createDTO);
     Page<QuoteRequestDTO> getQuoteRequests(String status, Pageable pageable);
     QuoteRequestDTO updateQuoteRequestStatus(Long id, String status);
+    void deleteQuoteRequest(Long id);
 }
+

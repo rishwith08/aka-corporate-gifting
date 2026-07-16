@@ -51,8 +51,15 @@ public class QuoteRequestServiceImpl implements QuoteRequestService {
         return quoteRequestMapper.toDTO(updated);
     }
 
+    @Override
+    public void deleteQuoteRequest(Long id) {
+        QuoteRequest request = quoteRequestRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Quote request not found with id: " + id));
+        quoteRequestRepository.delete(request);
+    }
 
     public QuoteRequestServiceImpl(QuoteRequestRepository quoteRequestRepository, QuoteRequestMapper quoteRequestMapper) {
+
         this.quoteRequestRepository = quoteRequestRepository;
         this.quoteRequestMapper = quoteRequestMapper;
     }

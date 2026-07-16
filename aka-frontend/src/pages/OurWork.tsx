@@ -68,10 +68,10 @@ export default function OurWork() {
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 font-display">Our Portfolio</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-bold text-neutral-900 tracking-tight mt-1">
-            Corporate Case Studies & Project Deliveries
+             Project Deliveries
           </h1>
           <p className="text-neutral-500 text-sm sm:text-base mt-2.5 max-w-3xl leading-relaxed">
-            See how corporate leaders partner with AKA to reinforce brand loyalty, drive employee recognition events, and deliver bespoke welcome sets directly to global teams.
+            From employee welcome kits to client appreciation gifts, AKA delivers premium customized merchandise that helps businesses build stronger relationships and lasting brand impressions
           </p>
         </div>
 

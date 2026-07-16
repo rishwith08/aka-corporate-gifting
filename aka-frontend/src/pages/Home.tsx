@@ -1,12 +1,17 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
+import AkaLogo from "../components/AkaLogo";
+import HeroProductShowcase from "../components/HeroProductShowcase";
+import SpecularButton from "../components/SpecularButton";
+import logoImage from "../assets/Logo.png";
 import { 
   ArrowRight, Sparkles, Layers, Palette, Truck, Headphones, 
   Laptop, HeartPulse, GraduationCap, Factory, Shield, 
-  ShoppingBag, TrendingUp, Calendar, CheckCircle2, Award
+  ShoppingBag, TrendingUp, Calendar, Award
 } from "lucide-react";
 import { industries, statistics, processSteps } from "../data/mockData";
+import LogoLoop from "../components/LogoLoop";
 
 // Icon mapping helper for dynamic lucide icon rendering
 const iconMap: Record<string, React.ComponentType<any>> = {
@@ -22,6 +27,23 @@ const iconMap: Record<string, React.ComponentType<any>> = {
 
 export default function Home() {
   const navigate = useNavigate();
+
+  const industryLogos = industries.map((ind) => {
+    const IconComponent = iconMap[ind.iconName] || Laptop;
+    return {
+      node: (
+        <div className="flex flex-col items-center justify-center gap-3 px-6 py-5 rounded-2xl border border-[#918da6] bg-[#7d7895] hover:bg-[#8a85a3] hover:border-[#C5A059]/50 hover:shadow-md transition-all duration-300 w-44 h-40 text-center">
+          <div className="w-12 h-12 rounded-xl bg-brand-navy-950 text-brand-gold-500 flex items-center justify-center shadow-md">
+            <IconComponent className="w-6 h-6 text-brand-gold-500" />
+          </div>
+          <span className="font-display font-bold text-sm text-white leading-tight whitespace-normal">
+            {ind.name}
+          </span>
+        </div>
+      ),
+      title: ind.name,
+    };
+  });
 
 
   const containerVariants = {
@@ -46,7 +68,7 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center bg-brand-navy-950 text-white py-20">
+      <section className="relative min-h-[80vh] lg:h-[calc(100vh-80px)] lg:min-h-[500px] lg:max-h-[750px] flex items-center bg-brand-navy-950 text-white py-10 lg:py-0 overflow-hidden">
         {/* Background Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -61,58 +83,85 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full mb-6 w-fit"
-            >
-              <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-400 font-display">
-                Premium B2B Solutions
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight"
-            >
-              Corporate Gifting & <br />
-              <span className="text-[#C5A059]">Merchandise</span> Solutions
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mt-6 text-lg sm:text-xl text-slate-300 font-sans leading-relaxed max-w-2xl"
-            >
-              Helping businesses create meaningful brand experiences through curated, high-end customized corporate gifts and welcome kits.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-10 flex flex-col sm:flex-row gap-4"
-            >
-              <Link
-                to="/products"
-                className="group inline-flex items-center justify-center px-8 py-4 bg-[#C5A059] text-white rounded-xl font-bold shadow-xl shadow-slate-900/50 hover:bg-[#B28B45] transition-all duration-300"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full mb-2 w-fit"
               >
-                Explore Products
-                <ArrowRight className="ml-2 w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/contact?type=quote"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-xl font-bold transition-all duration-300"
+                <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-400 font-display">
+                  Custom Corporate Gifts
+                </span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight"
               >
-                Request Quote
-              </Link>
-            </motion.div>
+                Corporate Gifting & <br />
+                <span className="text-[#C5A059]">Merchandise</span> Solutions
+              </motion.h1>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="mt-8 flex flex-col sm:flex-row gap-4"
+              >
+                <SpecularButton
+                  size="lg"
+                  radius={12}
+                  tint="#C5A059"
+                  tintOpacity={1}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#9B7B3E"
+                  intensity={1.2}
+                  shineSize={15}
+                  shineFade={30}
+                  thickness={1.5}
+                  speed={0.3}
+                  followMouse={true}
+                  proximity={200}
+                  onClick={() => navigate("/products")}
+                  className="group flex-1 sm:flex-initial"
+                >
+                  <span className="flex items-center justify-center gap-2">
+                    Explore Products
+                    <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform duration-200" />
+                  </span>
+                </SpecularButton>
+                <SpecularButton
+                  size="lg"
+                  radius={12}
+                  tint="#ffffff"
+                  tintOpacity={0.05}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#334155"
+                  intensity={0.8}
+                  shineSize={12}
+                  shineFade={35}
+                  thickness={1}
+                  speed={0.3}
+                  followMouse={true}
+                  proximity={200}
+                  onClick={() => navigate("/contact?type=quote")}
+                  className="flex-1 sm:flex-initial"
+                >
+                  Request Quote
+                </SpecularButton>
+              </motion.div>
+            </div>
+
+            <div className="lg:col-span-6 w-full flex items-center justify-center mt-12 lg:mt-0">
+              <HeroProductShowcase />
+            </div>
           </div>
         </div>
       </section>
@@ -121,40 +170,42 @@ export default function Home() {
       <section className="py-24 bg-white border-b border-neutral-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-100 rounded-full mb-2 w-fit">
-                <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 font-display">About AKA</span>
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                <div className="inline-flex items-center gap-3 px-5 py-2 bg-slate-50 border border-slate-200/80 rounded-full h-fit w-fit shadow-sm hover:shadow transition-all duration-300">
+                  <span className="w-3 h-3 bg-[#C5A059] rounded-full animate-pulse"></span>
+                  <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-neutral-600 font-display">About AKA</span>
+                </div>
               </div>
               <h2 className="text-3xl sm:text-4xl font-display font-bold text-neutral-900 tracking-tight leading-tight">
-                Crafting physical items <br />that express your brand legacy.
+                Crafting Physical Products  <br />That Elevate Your Brand
               </h2>
               <div className="h-1 w-12 bg-[#C5A059] rounded-full" />
               <p className="text-neutral-600 leading-relaxed font-sans text-base">
-                AKA is a premium B2B custom merchandise consultant. We partner with fast-growing enterprises, institutional networks, and luxury brands to design, curate, package, and deliver pristine-quality custom physical goods.
+               From employee welcome kits and client appreciation gifts to event merchandise and custom apparel, we manage the complete journey from concept and design to production, packaging, and delivery ensuring exceptional quality at every step.
               </p>
-              <p className="text-neutral-600 leading-relaxed font-sans text-base">
-                Whether you need elegant customized corporate kits for remote onboarding, exclusive client appreciation rewards, high-end tech accessories for global events, or seasonal festival wraps, we act as your dedicated production agency.
-              </p>
+              
             </div>
             
-            <div className="lg:col-span-7 relative">
-              <div className="absolute -inset-4 bg-[#F8F5F0]/80 rounded-3xl -rotate-2" />
-              <div className="relative bg-brand-navy-950 rounded-2xl overflow-hidden shadow-2xl border border-neutral-800">
-                <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" 
-                  alt="Corporate Gifting Team Session" 
-                  className="w-full h-80 object-cover opacity-60 filter contrast-110"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-950 via-brand-navy-950/40 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-brand-gold-400 text-xs font-mono font-semibold uppercase tracking-widest mb-1">
-                    Design Thinking
-                  </p>
-                  <p className="text-white text-lg font-display font-medium">
-                    "We turn digital identity into premium physical tactile moments."
-                  </p>
+            <div className="lg:col-span-5 relative flex items-center justify-center">
+              <div className="absolute -inset-4 bg-[#F8F5F0]/80 rounded-3xl -rotate-2 w-full h-full max-w-sm mx-auto" />
+              <div className="relative bg-brand-navy-950 rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 p-6 sm:p-8 flex flex-col items-center justify-center text-center w-full max-w-sm mx-auto">
+                {/* Logo Image */}
+                <div className="relative group flex items-center justify-center p-4 bg-white/5 rounded-2xl border border-white/10 hover:border-[#C5A059]/30 transition-all duration-300 w-full max-w-[150px] aspect-square">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-[#C5A059] to-amber-500 rounded-2xl opacity-10 blur group-hover:opacity-20 transition duration-500" />
+                  <img 
+                    src={logoImage} 
+                    alt="Anil Kumar Apparels Logo" 
+                    className="relative max-w-full max-h-full object-contain filter brightness-110 contrast-105"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                
+                {/* Highlighted Description */}
+                <div className="mt-6">
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight bg-gradient-to-r from-white via-[#C5A059] to-white bg-clip-text text-transparent">
+                    Anil Kumar Apparels
+                  </h3>
                 </div>
               </div>
             </div>
@@ -167,10 +218,6 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-100 rounded-full mb-3 w-fit">
-              <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 font-display">Targeted Solutions</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-neutral-900 tracking-tight mt-2">
               Industries We Serve
             </h2>
@@ -179,26 +226,19 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {industries.map((ind) => {
-              const IconComponent = iconMap[ind.iconName] || Laptop;
-              return (
-                <div 
-                  key={ind.id}
-                  className="p-6 rounded-2xl border border-neutral-100 bg-neutral-50/40 hover:bg-white hover:shadow-lg hover:border-[#C5A059]/20 transition-all duration-300"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-[#C5A059] flex items-center justify-center mb-5 shadow-sm">
-                    <IconComponent className="w-5 h-5 text-[#C5A059]" />
-                  </div>
-                  <h3 className="font-display font-bold text-base text-neutral-900">
-                    {ind.name}
-                  </h3>
-                  <p className="text-neutral-500 text-xs sm:text-sm mt-2.5 leading-relaxed">
-                    {ind.description}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="w-full py-4 relative overflow-hidden">
+            <LogoLoop
+              logos={industryLogos}
+              speed={40}
+              direction="left"
+              logoHeight={160}
+              gap={32}
+              hoverSpeed={0}
+              scaleOnHover
+              fadeOut
+              fadeOutColor="#ffffff"
+              ariaLabel="Industries we serve"
+            />
           </div>
         </div>
       </section>
@@ -213,14 +253,14 @@ export default function Home() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-400 font-display">The AKA Advantage</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mt-2 text-white">
-              Why Corporate Leaders Choose AKA
+              Why Businesses Choose AKA
             </h2>
             <p className="text-neutral-400 mt-4 leading-relaxed">
-              We bridge the gap between premium retail luxury and large-scale customized B2B production.
+              We combine premium craftsmanship, personalized branding, and dependable service to deliver corporate gifts and merchandise that leave a lasting impression.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Cards */}
             <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#C5A059]/40 transition-all">
               <Award className="w-8 h-8 text-[#C5A059] mb-4" />
@@ -248,13 +288,6 @@ export default function Home() {
               <h3 className="font-display font-semibold text-lg text-white">Fast Delivery</h3>
               <p className="text-neutral-400 text-xs sm:text-sm mt-3 leading-relaxed">
                 Guaranteed production times and air-freight logistics partners ensuring packages land intact on date targets.
-              </p>
-            </div>
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#C5A059]/40 transition-all">
-              <Headphones className="w-8 h-8 text-[#C5A059] mb-4" />
-              <h3 className="font-display font-semibold text-lg text-white">Dedicated Support</h3>
-              <p className="text-neutral-400 text-xs sm:text-sm mt-3 leading-relaxed">
-                An expert corporate account manager oversees your batch from mockup approval through physical delivery.
               </p>
             </div>
           </div>
@@ -299,7 +332,7 @@ export default function Home() {
 
                     {/* Content Box */}
                     <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${isEven ? "md:pr-16" : "md:pl-16"} mt-1 md:mt-0`}>
-                      <div className="p-6 rounded-2xl bg-neutral-50/60 border border-neutral-100 hover:border-neutral-200 hover:shadow-lg hover:shadow-slate-100 transition-all">
+                      <div className="p-6 rounded-2xl bg-neutral-50/60 border border-black hover:border-black/80 hover:shadow-lg hover:shadow-slate-100 transition-all">
                         <h3 className="font-display font-bold text-lg text-[#0F172A]">
                           {step.title}
                         </h3>
@@ -316,59 +349,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. OUR BRANDS (SANCHIKA SHOWCASE) */}
-      <section className="py-24 bg-neutral-50/60 border-t border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-brand-navy-950 rounded-3xl overflow-hidden shadow-xl border border-neutral-800 text-white relative">
-            {/* Abstract Design */}
-            <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#C5A059]/10 to-transparent hidden lg:block" />
-            
-            <div className="p-8 sm:p-12 md:p-16 lg:max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-semibold uppercase tracking-widest font-mono">
-                <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-                <span className="text-brand-gold-400">House Brand Highlight</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-white leading-tight">
-                Discover <span className="font-serif italic text-[#C5A059]">Sanchika®</span> Premium
-              </h2>
-              <p className="text-neutral-300 font-sans text-base leading-relaxed">
-                Sanchika is our exclusive specialized house brand focused on high-end vegan leather bags, commuter travel packs, and bespoke travel accessories. Engineered for longevity and styled with refined executive elegance, Sanchika is perfect for executive welcome boxes.
-              </p>
-              
-              <div className="pt-4 flex flex-wrap items-center gap-6">
-                <div className="flex items-center space-x-2 text-xs text-neutral-400 font-mono">
-                  <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
-                  <span>Handcrafted Vegan Leather</span>
-                </div>
-                <div className="flex items-center space-x-2 text-xs text-neutral-400 font-mono">
-                  <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
-                  <span>YKK Metallic Zippers</span>
-                </div>
-                <div className="flex items-center space-x-2 text-xs text-neutral-400 font-mono">
-                  <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
-                  <span>Ergonomic Travel Shielding</span>
-                </div>
-              </div>
 
-              <div className="pt-4 flex items-center space-x-4">
-                <button 
-                  disabled
-                  className="px-6 py-3 rounded-full bg-neutral-800 text-neutral-500 text-xs font-semibold uppercase tracking-wider border border-neutral-700/50 cursor-not-allowed"
-                >
-                  Coming Soon
-                </button>
-                <Link 
-                  to="/products?category=bags"
-                  className="text-[#C5A059] hover:text-white text-xs font-semibold tracking-wider uppercase inline-flex items-center group"
-                >
-                  Explore Current Bags
-                  <ArrowRight className="ml-1.5 w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 8. STATISTICS SECTION */}
       <section className="py-24 bg-white">
@@ -377,7 +358,7 @@ export default function Home() {
             {statistics.map((stat) => (
               <div 
                 key={stat.label}
-                className="p-8 rounded-2xl bg-neutral-50/40 border border-neutral-100 text-center hover:shadow-md transition-shadow"
+                className="p-8 rounded-2xl bg-neutral-50/40 border-2 border-neutral-300 text-center hover:shadow-md hover:border-neutral-400 transition-all duration-300"
               >
                 <p className="text-4xl sm:text-5xl font-display font-bold text-brand-navy-950">
                   {stat.value}
@@ -385,49 +366,13 @@ export default function Home() {
                 <p className="text-[#C5A059] text-sm font-semibold tracking-wide uppercase mt-2 font-display">
                   {stat.label}
                 </p>
-                <p className="text-neutral-500 text-xs mt-3 leading-relaxed">
-                  {stat.description}
-                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. FINAL CTA SECTION */}
-      <section className="bg-brand-navy-950 text-white py-24 relative overflow-hidden">
-        {/* Gradients */}
-        <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl" />
-        <div className="absolute left-0 top-0 w-96 h-96 bg-brand-navy-900/40 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full mb-3 w-fit mx-auto">
-            <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-400 font-display">Get Started Today</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-white leading-tight">
-            Need customized corporate gifts <br />for your organization?
-          </h2>
-          <p className="text-neutral-300 font-sans text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-            Discuss your requirements with our dedicated corporate account managers. We'll curate mockups and send you custom RFQ estimates.
-          </p>
-          <div className="pt-6 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact?type=quote"
-              className="px-8 py-4 bg-[#C5A059] hover:bg-[#B28B45] text-white rounded-xl font-bold shadow-xl shadow-slate-900/50 transition-colors tracking-wide text-sm"
-            >
-              Request a Quote
-            </Link>
-            <Link
-              to="/contact?type=enquiry"
-              className="px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-xl font-bold transition-all tracking-wide text-sm"
-            >
-              Contact Agent
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

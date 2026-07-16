@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X, Gift, Phone, Mail, MapPin, Award, ArrowRight, ShieldCheck, HelpCircle } from "lucide-react";
+import { Menu, X, Gift, Phone, Mail, MapPin, Award, ArrowRight, ShieldCheck, HelpCircle, User, LayoutDashboard } from "lucide-react";
+import AkaLogo from "../components/AkaLogo";
+import { useAuth } from "../context/AuthContext";
 
 export default function RootLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user } = useAuth();
 
   // Scroll to top on route change
   useEffect(() => {
@@ -14,38 +17,22 @@ export default function RootLayout() {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "Products & Catalog", path: "/products" },
+    { name: "Products ", path: "/products" },
     { name: "Our Work", path: "/our-work" },
-    { name: "Contact & Consultation", path: "/contact" }
+    { name: "Contact ", path: "/contact" }
   ];
 
   return (
     <div className="flex flex-col min-h-screen bg-[#fafafa]">
       
-      {/* 1. TOP ANNOUNCEMENT BAR */}
-      <div className="bg-[#0F172A] text-white text-[11px] font-mono py-2.5 px-4 text-center border-b border-white/5 tracking-wider flex items-center justify-center gap-2">
-        <span className="inline-block w-2 h-2 bg-[#C5A059] rounded-full animate-pulse" />
-        <span>PREMIUM CORPORATE CONSULTATION ACTIVE: DISCUSS SEASONAL CATALOGS AND ESTIMATES WITH ACCOUNT MANAGERS NOW</span>
-      </div>
-
       {/* 2. MAIN HEADER & NAVIGATION */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-neutral-100 transition-shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             
             {/* Logo / Brand */}
-            <Link to="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-brand-navy-950 flex items-center justify-center shadow-md border border-[#C5A059]/20 group-hover:border-[#C5A059]/50 transition-all duration-300">
-                <Gift className="w-5 h-5 text-[#C5A059]" />
-              </div>
-              <div>
-                <span className="text-xl font-display font-extrabold text-neutral-900 tracking-tight leading-none block">
-                  AKA
-                </span>
-                <span className="text-[9px] font-mono uppercase tracking-widest text-slate-500 font-bold block mt-0.5">
-                  Corporate Gifting
-                </span>
-              </div>
+            <Link to="/" className="flex items-center group" id="akaHeaderLogoLink">
+              <AkaLogo size={72} className="h-16 w-auto transition-transform duration-300 group-hover:scale-105" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -76,6 +63,34 @@ export default function RootLayout() {
 
             {/* Right Action Trigger */}
             <div className="hidden md:flex items-center space-x-4">
+              {user ? (
+                <div className="flex items-center space-x-3">
+                  {user.role === "admin" && (
+                    <Link
+                      to="/admin"
+                      className="p-2 rounded-xl bg-brand-gold-100 text-[#C5A059] hover:bg-[#C5A059]/15 transition-all"
+                      title="Admin Dashboard"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                    </Link>
+                  )}
+                  <Link
+                    to="/profile"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-neutral-200 hover:border-[#C5A059] text-neutral-700 hover:text-[#C5A059] text-xs font-bold transition-all"
+                  >
+                    <User className="w-4 h-4" />
+                    <span>{user.name.split(" ")[0]}</span>
+                  </Link>
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  className="px-4 py-2.5 text-neutral-600 hover:text-[#C5A059] text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  Login
+                </Link>
+              )}
+              
               <Link
                 to="/contact?type=quote"
                 className="px-5 py-2.5 rounded-xl bg-brand-navy-950 hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
@@ -119,7 +134,53 @@ export default function RootLayout() {
                   {item.name}
                 </NavLink>
               ))}
+
+              {/* Dynamic portal pages for mobile layout */}
+              {user ? (
+                <>
+                  <NavLink
+                    to="/profile"
+                    className={({ isActive }) =>
+                      `block px-4 py-3 rounded-xl text-sm font-medium uppercase tracking-wide font-display transition-all ${
+                        isActive
+                          ? "bg-[#C5A059]/10 text-[#C5A059] font-bold"
+                          : "text-neutral-600 hover:bg-neutral-50"
+                      }`
+                    }
+                  >
+                    Your Profile
+                  </NavLink>
+                  {user.role === "admin" && (
+                    <NavLink
+                      to="/admin"
+                      className={({ isActive }) =>
+                        `block px-4 py-3 rounded-xl text-sm font-medium uppercase tracking-wide font-display transition-all ${
+                          isActive
+                            ? "bg-[#C5A059]/10 text-[#C5A059] font-bold"
+                            : "text-neutral-600 hover:bg-neutral-50"
+                        }`
+                      }
+                    >
+                      Admin Console
+                    </NavLink>
+                  )}
+                </>
+              ) : (
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    `block px-4 py-3 rounded-xl text-sm font-medium uppercase tracking-wide font-display transition-all ${
+                      isActive
+                        ? "bg-[#C5A059]/10 text-[#C5A059] font-bold"
+                        : "text-neutral-600 hover:bg-neutral-50"
+                    }`
+                  }
+                >
+                  Login
+                </NavLink>
+              )}
             </div>
+            
             <div className="pt-4 border-t border-neutral-100 flex flex-col space-y-2 px-4">
               <Link
                 to="/contact?type=quote"
@@ -142,88 +203,57 @@ export default function RootLayout() {
         {/* Decorative Grid Lines */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:3rem_3rem]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 sm:gap-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12">
             
-            {/* Column 1: Brand Info */}
-            <div className="md:col-span-4 space-y-6">
-              <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
-                  <Gift className="w-4.5 h-4.5 text-[#C5A059]" />
-                </div>
-                <span className="text-xl font-display font-extrabold tracking-tight text-white">
-                  AKA <span className="text-[#C5A059] text-xs font-mono font-normal">CORP</span>
-                </span>
+            {/* Column 1: Custom Corporate Gifts CTA (Now on Left) */}
+            <div className="md:col-span-7 space-y-3 flex flex-col items-start justify-center">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white/10 border border-white/20 rounded-full">
+                <span className="w-1.5 h-1.5 bg-[#C5A059] rounded-full"></span>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-brand-gold-400 font-display">Get Started Today</span>
               </div>
-              <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-md">
-                An industry-leading custom merchandise company engineered to deliver retail-grade quality, beautiful laser customization, and global shipping logistics directly to your partners.
+              <h3 className="text-lg sm:text-xl font-display font-bold tracking-tight text-white leading-tight">
+                Need customized corporate gifts for your organization?
+              </h3>
+              <p className="text-neutral-400 font-sans text-xs leading-relaxed max-w-md">
+                Discuss your requirements with our dedicated corporate account managers. We'll curate mockups and send you custom RFQ estimates.
               </p>
-              <div className="flex items-center space-x-4 pt-2">
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs flex items-center space-x-2 text-neutral-300 font-mono">
-                  <ShieldCheck className="w-4 h-4 text-[#C5A059]" />
-                  <span>Vetted B2B Quality</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs flex items-center space-x-2 text-neutral-300 font-mono">
-                  <Award className="w-4 h-4 text-[#C5A059]" />
-                  <span>Certified Vegan Leather</span>
-                </div>
+              <div className="pt-1 flex flex-wrap gap-2.5 w-full">
+                <Link
+                  to="/contact?type=quote"
+                  className="px-4 py-2 bg-[#C5A059] hover:bg-[#B28B45] text-white rounded-lg font-bold shadow-md transition-colors tracking-wide text-xs"
+                >
+                  Request a Quote
+                </Link>
+                <Link
+                  to="/contact?type=enquiry"
+                  className="px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-lg font-bold transition-all tracking-wide text-xs"
+                >
+                  Contact 
+                </Link>
               </div>
             </div>
 
-            {/* Column 2: Quick Links */}
-            <div className="md:col-span-4 space-y-6">
+            {/* Column 2: Contact details (Now on Right) */}
+            <div className="md:col-span-5 space-y-4 flex flex-col justify-center">
               <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-brand-gold-400">
-                Merchandise Categories
+                Contact 
               </h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <li>
-                  <Link to="/products?category=water-bottles" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> Water Bottles
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products?category=laptop-bags" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> Laptop Bags
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products?category=apparel" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> Apparel
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products?category=diaries-pens" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> Diaries & Pens
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products?category=mugs-drinkware" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> Mugs & Drinkware
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products?category=all" className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center">
-                    <ArrowRight className="w-3 h-3 mr-2 text-[#C5A059]" /> View Full Catalog
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Contact details */}
-            <div className="md:col-span-4 space-y-6">
-              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-brand-gold-400">
-                Contact Headquarters
-              </h4>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3.5 text-xs text-neutral-400">
+              <div className="space-y-3 text-xs text-neutral-400">
+                <a 
+                  href="https://www.google.com/maps/place/Vijayanand+Castle/@17.5161444,78.4920014,941m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bcb9ab4292066e7:0xf441c0a730d27a56!8m2!3d17.5161393!4d78.4945763!16s%2Fg%2F11g8vq75mt?entry=ttu&g_ep=EgoyMDI2MDcxMy4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start space-x-3 hover:text-white transition-colors"
+                >
                   <MapPin className="w-4 h-4 text-[#C5A059] flex-shrink-0 mt-0.5" />
-                  <span>AKA Towers, Corporate Boulevard, Suite 500, Tech City, TC 94103</span>
-                </div>
-                <div className="flex items-center space-x-3.5 text-xs text-neutral-400">
+                  <span>Vijayanand castle, road no.12, alwal hills,500010</span>
+                </a>
+                <div className="flex items-center space-x-3">
                   <Phone className="w-4 h-4 text-[#C5A059] flex-shrink-0" />
-                  <span>+1 (800) 555-0199</span>
+                  <span>+91 6309545434</span>
                 </div>
-                <div className="flex items-center space-x-3.5 text-xs text-neutral-400">
+                <div className="flex items-center space-x-3">
                   <Mail className="w-4 h-4 text-[#C5A059] flex-shrink-0" />
                   <span>partnerships@aka-gifting.com</span>
                 </div>
@@ -232,7 +262,7 @@ export default function RootLayout() {
 
           </div>
 
-          <div className="mt-16 sm:mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-neutral-500">
+          <div className="mt-10 sm:mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-neutral-500">
             <p>© {new Date().getFullYear()} AKA Corporate Gifting Solutions. All rights reserved.</p>
             <div className="flex space-x-6">
               <span className="hover:text-neutral-300 cursor-help flex items-center gap-1">

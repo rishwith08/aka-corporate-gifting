@@ -66,7 +66,7 @@ export default function Products() {
             Custom Merchandise & Corporate Gifts
           </h1>
           <p className="text-neutral-500 text-sm sm:text-base mt-2.5 max-w-3xl leading-relaxed">
-            Every product in our curated collection is vetted for brand-fidelity, ecological footprint, and durability. Add your custom logo in premium prints, debossing, or laser engraving.
+            Customized corporate gifts made with quality materials custom branding, designed to make your business stand out.
           </p>
         </div>
 
