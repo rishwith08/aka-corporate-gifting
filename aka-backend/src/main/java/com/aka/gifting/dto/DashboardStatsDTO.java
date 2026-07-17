@@ -1,6 +1,7 @@
 package com.aka.gifting.dto;
 
 import java.util.List;
+import com.aka.gifting.entity.AdminUser;
 
 public class DashboardStatsDTO {
     private long totalProducts;
@@ -11,12 +12,14 @@ public class DashboardStatsDTO {
     private long pendingContactMessages;
     private List<QuoteRequestDTO> recentQuotes;
     private List<ContactMessageDTO> recentInquiries;
-
+    private long totalCategories;
+    private long totalRegisteredUsers;
+    private List<AdminUser> recentUsers;
 
     public DashboardStatsDTO() {
     }
 
-    public DashboardStatsDTO(long totalProducts, long totalProjects, long totalQuotes, long totalContactMessages, long pendingQuotes, long pendingContactMessages, List<QuoteRequestDTO> recentQuotes, List<ContactMessageDTO> recentInquiries) {
+    public DashboardStatsDTO(long totalProducts, long totalProjects, long totalQuotes, long totalContactMessages, long pendingQuotes, long pendingContactMessages, List<QuoteRequestDTO> recentQuotes, List<ContactMessageDTO> recentInquiries, long totalCategories, long totalRegisteredUsers, List<AdminUser> recentUsers) {
         this.totalProducts = totalProducts;
         this.totalProjects = totalProjects;
         this.totalQuotes = totalQuotes;
@@ -25,6 +28,9 @@ public class DashboardStatsDTO {
         this.pendingContactMessages = pendingContactMessages;
         this.recentQuotes = recentQuotes;
         this.recentInquiries = recentInquiries;
+        this.totalCategories = totalCategories;
+        this.totalRegisteredUsers = totalRegisteredUsers;
+        this.recentUsers = recentUsers;
     }
 
     public long getTotalProducts() {
@@ -91,6 +97,30 @@ public class DashboardStatsDTO {
         this.recentInquiries = recentInquiries;
     }
 
+    public long getTotalCategories() {
+        return this.totalCategories;
+    }
+
+    public void setTotalCategories(long totalCategories) {
+        this.totalCategories = totalCategories;
+    }
+
+    public long getTotalRegisteredUsers() {
+        return this.totalRegisteredUsers;
+    }
+
+    public void setTotalRegisteredUsers(long totalRegisteredUsers) {
+        this.totalRegisteredUsers = totalRegisteredUsers;
+    }
+
+    public List<AdminUser> getRecentUsers() {
+        return this.recentUsers;
+    }
+
+    public void setRecentUsers(List<AdminUser> recentUsers) {
+        this.recentUsers = recentUsers;
+    }
+
     public static DashboardStatsDTOBuilder builder() {
         return new DashboardStatsDTOBuilder();
     }
@@ -104,6 +134,10 @@ public class DashboardStatsDTO {
         private long pendingContactMessages;
         private List<QuoteRequestDTO> recentQuotes;
         private List<ContactMessageDTO> recentInquiries;
+        private long totalCategories;
+        private long totalRegisteredUsers;
+        private List<AdminUser> recentUsers;
+
         public DashboardStatsDTOBuilder totalProducts(long totalProducts) {
             this.totalProducts = totalProducts;
             return this;
@@ -136,8 +170,21 @@ public class DashboardStatsDTO {
             this.recentInquiries = recentInquiries;
             return this;
         }
+        public DashboardStatsDTOBuilder totalCategories(long totalCategories) {
+            this.totalCategories = totalCategories;
+            return this;
+        }
+        public DashboardStatsDTOBuilder totalRegisteredUsers(long totalRegisteredUsers) {
+            this.totalRegisteredUsers = totalRegisteredUsers;
+            return this;
+        }
+        public DashboardStatsDTOBuilder recentUsers(List<AdminUser> recentUsers) {
+            this.recentUsers = recentUsers;
+            return this;
+        }
         public DashboardStatsDTO build() {
-            return new DashboardStatsDTO(this.totalProducts, this.totalProjects, this.totalQuotes, this.totalContactMessages, this.pendingQuotes, this.pendingContactMessages, this.recentQuotes, this.recentInquiries);
+            return new DashboardStatsDTO(this.totalProducts, this.totalProjects, this.totalQuotes, this.totalContactMessages, this.pendingQuotes, this.pendingContactMessages, this.recentQuotes, this.recentInquiries, this.totalCategories, this.totalRegisteredUsers, this.recentUsers);
         }
     }
 }
+

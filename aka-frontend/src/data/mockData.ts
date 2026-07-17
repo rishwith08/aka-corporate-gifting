@@ -68,12 +68,12 @@ export const industries: Industry[] = [
 
 export const statistics = [
   {
-    value: "500+",
+    value: "30+",
     label: "Corporate Clients",
     description: "Partners ranging from high-growth tech firms to Fortune 500 banks."
   },
   {
-    value: "1.2M+",
+    value: "10000+",
     label: "Items Supplied",
     description: "Beautiful bespoke items delivered globally with pristine brand accuracy."
   },

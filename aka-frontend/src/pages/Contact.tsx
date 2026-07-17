@@ -106,6 +106,28 @@ export default function Contact() {
       const response = await quoteService.submitQuote(quoteData);
       setQuoteResult(response);
       if (response.success) {
+        // Interactively persist quote in mock localStorage database to sync with User Profile & Admin Dashboard
+        try {
+          const storedQuotes = localStorage.getItem("aka_quotes");
+          const quotesList = storedQuotes ? JSON.parse(storedQuotes) : [];
+          const newQuote = {
+            id: response.quoteReference || `rfq_${Date.now()}`,
+            companyName: quoteData.companyName,
+            contactPerson: quoteData.contactPerson,
+            email: quoteData.email,
+            phone: quoteData.phone,
+            productNeeded: quoteData.productNeeded,
+            estimatedQuantity: Number(quoteData.estimatedQuantity) || 50,
+            message: quoteData.message,
+            status: "pending" as const,
+            date: new Date().toISOString().split("T")[0],
+          };
+          quotesList.unshift(newQuote);
+          localStorage.setItem("aka_quotes", JSON.stringify(quotesList));
+        } catch (storageErr) {
+          console.error("Local state synchronization failed:", storageErr);
+        }
+
         setQuoteData({
           companyName: "",
           contactPerson: "",
@@ -137,10 +159,10 @@ export default function Contact() {
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 font-display">Get in Touch</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-bold text-neutral-900 tracking-tight mt-1">
-            B2B Custom Consultation & Quotation
+            Need Customized Corporate Gifts?
           </h1>
           <p className="text-neutral-500 text-sm sm:text-base mt-2.5 max-w-3xl leading-relaxed">
-            Have a project or seasonal gifting event? Complete our targeted RFQ system or submit an executive enquiry. Our consultants will produce mockups and coordinate wholesale estimates.
+            Send us your requirements and receive a personalized quote with premium products, custom branding, and competitive pricing.
           </p>
         </div>
 
@@ -154,7 +176,7 @@ export default function Contact() {
                 <div className="flex flex-col gap-3">
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-[10px] font-mono uppercase font-bold tracking-widest w-fit">
                     <span className="w-2 h-2 bg-[#C5A059] rounded-full"></span>
-                    <span className="text-brand-gold-400">Corporate HQ</span>
+                    <span className="text-brand-gold-400">Contact</span>
                   </div>
                   <h3 className="font-display font-bold text-xl text-white">
                     AKA Gifting Solutions
@@ -163,22 +185,29 @@ export default function Contact() {
 
                 <div className="h-0.5 w-10 bg-[#C5A059] rounded-full" />
 
-                <ul className="space-y-6 text-sm text-neutral-300">
+                 <ul className="space-y-6 text-sm text-neutral-300">
                   <li className="flex items-start space-x-4">
                     <MapPin className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">
-                      100 Executive Boulevard, Suite 400<br />
-                      San Francisco, CA 94105
-                    </span>
+                    <a 
+                      href="https://www.google.com/maps/place/Vijayanand+Castle/@17.5161444,78.4920014,941m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bcb9ab4292066e7:0xf441c0a730d27a56!8m2!3d17.5161393!4d78.4945763!16s%2Fg%2F11g8vq75mt?entry=ttu&g_ep=EgoyMDI2MDcxMy4wIKXMDSoASAFQAw%3D%3D"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="leading-relaxed hover:text-white transition-colors"
+                    >
+                      Vijayanand castle, road no.12,<br />
+                      alwal hills, 500010
+                    </a>
                   </li>
                   <li className="flex items-start space-x-4">
                     <Phone className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
-                    <span>+1 (800) 555-0190 (B2B Sales desk)</span>
+                    <a href="tel:+916309545434" className="hover:text-white transition-colors">
+                      +91 6309545434
+                    </a>
                   </li>
                   <li className="flex items-start space-x-4">
                     <Mail className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
-                    <a href="mailto:partners@aka-gifts.com" className="hover:text-white transition-colors">
-                      partners@aka-gifts.com
+                    <a href="mailto:partnerships@aka-gifting.com" className="hover:text-white transition-colors">
+                      partnerships@aka-gifting.com
                     </a>
                   </li>
                 </ul>
@@ -190,20 +219,25 @@ export default function Contact() {
               <h4 className="text-xs font-bold font-display uppercase tracking-widest text-neutral-900 px-1">
                 Our Geographic Coordinates
               </h4>
-              <div className="h-44 w-full rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200/50 relative flex items-center justify-center">
+              <a 
+                href="https://www.google.com/maps/place/Vijayanand+Castle/@17.5161444,78.4920014,941m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bcb9ab4292066e7:0xf441c0a730d27a56!8m2!3d17.5161393!4d78.4945763!16s%2Fg%2F11g8vq75mt?entry=ttu&g_ep=EgoyMDI2MDcxMy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-44 w-full rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200/50 relative flex items-center justify-center group cursor-pointer"
+              >
                 {/* Visual placeholder using an Unsplash map mockup */}
                 <img 
                   src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400&auto=format&fit=crop" 
-                  alt="San Francisco Map Coordinates" 
-                  className="absolute inset-0 w-full h-full object-cover filter brightness-95 opacity-80"
+                  alt="Vijayanand Castle Map Coordinates" 
+                  className="absolute inset-0 w-full h-full object-cover filter brightness-95 opacity-80 group-hover:scale-105 transition-transform duration-300"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-neutral-900/10" />
+                <div className="absolute inset-0 bg-neutral-900/10 group-hover:bg-neutral-900/20 transition-colors" />
                 <div className="relative z-10 bg-brand-navy-950 text-white text-[10px] font-mono border border-[#C5A059]/20 px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
                   <MapPin className="w-3 h-3 text-[#C5A059]" />
-                  <span>HQ: 37.7749° N, 122.4194° W</span>
+                  <span>View on Google Maps</span>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -230,7 +264,7 @@ export default function Contact() {
                     : "border-transparent text-neutral-400 hover:text-neutral-700"
                 }`}
               >
-                2. Request B2B RFQ Quote
+                2. Request a Quote
               </button>
             </div>
 
@@ -258,7 +292,7 @@ export default function Contact() {
                         disabled={inquirySubmitting}
                         value={inquiryData.name}
                         onChange={handleInquiryChange}
-                        placeholder="e.g., Sarah Jenkins"
+                        placeholder="e.g., Krishna"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -272,7 +306,7 @@ export default function Contact() {
                         disabled={inquirySubmitting}
                         value={inquiryData.company}
                         onChange={handleInquiryChange}
-                        placeholder="e.g., Stripe, Inc."
+                        placeholder="e.g., Microsoft"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -290,7 +324,7 @@ export default function Contact() {
                         disabled={inquirySubmitting}
                         value={inquiryData.email}
                         onChange={handleInquiryChange}
-                        placeholder="sarah.j@stripe.com"
+                        placeholder="krishna@gmail.com"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -304,7 +338,7 @@ export default function Contact() {
                         disabled={inquirySubmitting}
                         value={inquiryData.phone}
                         onChange={handleInquiryChange}
-                        placeholder="+1 (555) 019-9322"
+                        placeholder="+91 9876543210"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -388,7 +422,7 @@ export default function Contact() {
                         disabled={quoteSubmitting}
                         value={quoteData.companyName}
                         onChange={handleQuoteChange}
-                        placeholder="e.g., Stripe, Inc."
+                        placeholder="e.g., Microsoft"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -403,7 +437,7 @@ export default function Contact() {
                         disabled={quoteSubmitting}
                         value={quoteData.contactPerson}
                         onChange={handleQuoteChange}
-                        placeholder="e.g., Sarah Jenkins"
+                        placeholder="e.g.,Krishna"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -421,7 +455,7 @@ export default function Contact() {
                         disabled={quoteSubmitting}
                         value={quoteData.email}
                         onChange={handleQuoteChange}
-                        placeholder="sarah.j@stripe.com"
+                        placeholder="krishna@gmail.com"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -436,7 +470,7 @@ export default function Contact() {
                         disabled={quoteSubmitting}
                         value={quoteData.phone}
                         onChange={handleQuoteChange}
-                        placeholder="+1 (555) 019-9322"
+                        placeholder="+91 9876543210"
                         className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-gold-500 focus:outline-none text-sm transition-colors bg-neutral-50/20 disabled:opacity-60"
                       />
                     </div>
@@ -548,7 +582,7 @@ export default function Contact() {
                           {quoteResult.success ? (
                             <>
                               <Sparkles className="w-4 h-4 text-[#C5A059]" />
-                              B2B RFQ Compiling Complete
+                              B2B Compiling Complete
                             </>
                           ) : (
                             "Compiling Failed"

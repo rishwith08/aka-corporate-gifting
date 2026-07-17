@@ -58,6 +58,15 @@ public class QuoteController {
         return ResponseEntity.ok(ApiResponse.success("Quote request status updated successfully", updated));
     }
 
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @Operation(summary = "Delete quote request (Admin only)")
+    public ResponseEntity<ApiResponse<Void>> deleteQuoteRequest(@PathVariable Long id) {
+        quoteRequestService.deleteQuoteRequest(id);
+        return ResponseEntity.ok(ApiResponse.success("Quote request deleted successfully"));
+    }
+
+
 
     public QuoteController(QuoteRequestService quoteRequestService) {
         this.quoteRequestService = quoteRequestService;

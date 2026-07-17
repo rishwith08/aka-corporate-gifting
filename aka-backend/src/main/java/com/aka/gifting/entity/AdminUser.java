@@ -26,6 +26,18 @@ public class AdminUser {
     @Column(nullable = false)
     private Role role;
 
+    @Column(nullable = true)
+    private String phone;
+
+    @Column(nullable = true)
+    private String company;
+
+    @Column(nullable = true, length = 1000)
+    private String address;
+
+    @Column(nullable = true)
+    private String joinedDate;
+
 
     public AdminUser() {
     }
@@ -37,6 +49,19 @@ public class AdminUser {
         this.fullName = fullName;
         this.email = email;
         this.role = role;
+    }
+
+    public AdminUser(Long id, String username, String password, String fullName, String email, Role role, String phone, String company, String address, String joinedDate) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.fullName = fullName;
+        this.email = email;
+        this.role = role;
+        this.phone = phone;
+        this.company = company;
+        this.address = address;
+        this.joinedDate = joinedDate;
     }
 
     public Long getId() {
@@ -87,6 +112,38 @@ public class AdminUser {
         this.role = role;
     }
 
+    public String getPhone() {
+        return this.phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getCompany() {
+        return this.company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
+    }
+
+    public String getAddress() {
+        return this.address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getJoinedDate() {
+        return this.joinedDate;
+    }
+
+    public void setJoinedDate(String joinedDate) {
+        this.joinedDate = joinedDate;
+    }
+
     public static AdminUserBuilder builder() {
         return new AdminUserBuilder();
     }
@@ -98,6 +155,11 @@ public class AdminUser {
         private String fullName;
         private String email;
         private Role role;
+        private String phone;
+        private String company;
+        private String address;
+        private String joinedDate;
+
         public AdminUserBuilder id(Long id) {
             this.id = id;
             return this;
@@ -122,8 +184,25 @@ public class AdminUser {
             this.role = role;
             return this;
         }
+        public AdminUserBuilder phone(String phone) {
+            this.phone = phone;
+            return this;
+        }
+        public AdminUserBuilder company(String company) {
+            this.company = company;
+            return this;
+        }
+        public AdminUserBuilder address(String address) {
+            this.address = address;
+            return this;
+        }
+        public AdminUserBuilder joinedDate(String joinedDate) {
+            this.joinedDate = joinedDate;
+            return this;
+        }
         public AdminUser build() {
-            return new AdminUser(this.id, this.username, this.password, this.fullName, this.email, this.role);
+            return new AdminUser(this.id, this.username, this.password, this.fullName, this.email, this.role, this.phone, this.company, this.address, this.joinedDate);
         }
     }
 }
+

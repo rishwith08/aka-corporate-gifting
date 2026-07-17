@@ -18,7 +18,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         AdminUser adminUser = adminUserRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Admin not found with username: " + username));
+                .or(() -> adminUserRepository.findByEmail(username))
+                .orElseThrow(() -> new UsernameNotFoundException("User not found with username or email: " + username));
 
         return new User(
                 adminUser.getUsername(),
@@ -26,6 +27,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 Collections.singletonList(new SimpleGrantedAuthority(adminUser.getRole().name()))
         );
     }
+
 
 
     public UserDetailsServiceImpl(AdminUserRepository adminUserRepository) {
